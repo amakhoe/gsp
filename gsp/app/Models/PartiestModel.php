@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class PartiestModel extends Model
+{
+    //
+    public static $table = 'parties';
+    public static $timestamps = true;
+    public static $primary = 'id';
+
+    protected $fillable = [
+        'name',
+        'description',
+    ];
+
+    public static function getAllParties()
+    {
+        return self::all();
+    }
+    public static function getPartyById($id)
+    {
+        return self::findOrFail($id);
+    }
+    public static function createParty($name, $description)
+    {
+        return self::create([
+            'name' => $name,
+            'description' => $description,
+        ]);
+    }
+    public static function updateParty($id, $name, $description)
+    {
+        $party = self::findOrFail($id);
+        $party->name = $name;
+        $party->description = $description;
+        $party->save();
+        return $party;
+    }
+    public static function deleteParty($id)
+    {
+        $party = self::findOrFail($id);
+        $party->delete();
+    }
+    public static function searchParties($query)
+    {
+        return self::where('name', 'like', '%' . $query . '%')
+            ->orWhere('description', 'like', '%' . $query . '%')
+            ->get();
+    }
+    public static function exportParties()
+    {
+        $parties = self::all();
+        $csvData = "ID,Name,Description\n";
+        foreach ($parties as $party) {
+            $csvData .= "{$party->id},\"{$party->name}\",\"{$party->description}\"\n";
+        }
+        return response($csvData)
+            ->header('Content-Type', 'text/csv')
+            ->header('Content-Disposition', 'attachment; filename="parties.csv"');
+    }
+    public static function importParties($file)
+    {
+        $csvData = file_get_contents($file);
+        $lines = explode("\n", $csvData);
+        foreach ($lines as $line) {
+            $columns = str_getcsv($line);
+            if (count($columns) >= 2) {
+                self::create([
+                    'name' => $columns[0],
+                    'description' => $columns[1],
+                ]);
+            }
+        }
+    }
+    public function serialize()
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'description' => $this->description,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+        ];
+    }
+    public function serializeCompact()
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+        ];
+    }
+
+}
