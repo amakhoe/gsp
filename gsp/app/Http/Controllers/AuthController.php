@@ -59,6 +59,7 @@ class AuthController extends Controller
         ]);
 
         // Return a success response
-        return response()->json(['message' => 'Registration successful', 'user' => $user], 201);
+        return redirect()->route('dashboard')->with('success', 'Registration successful. Please log in.');
+       // return response()->json(['message' => 'Registration successful', 'user' => $user], 201);
     }
 }

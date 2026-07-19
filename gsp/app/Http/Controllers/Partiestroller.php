@@ -25,7 +25,7 @@ class Partiestroller extends Controller
         ]);
 
         // Create a new party
-        $party = \App\Models\Party::create([
+        $party = \App\Models\PartiestModel::create([
             'name' => $request->name,
             'description' => $request->description,
         ]);
@@ -35,12 +35,12 @@ class Partiestroller extends Controller
     }
     public function show_party($id)
     {
-        $party = \App\Models\Party::findOrFail($id);
+        $party = \App\Models\PartiestModel::findOrFail($id);
         return view('parties.show', compact('party'));
     }
     public function edit_party($id)
     {
-        $party = \App\Models\Party::findOrFail($id);
+        $party = \App\Models\PartiestModel::findOrFail($id);
         return view('parties.edit', compact('party'));
     }
     public function update_party(Request $request, $id)
@@ -52,7 +52,7 @@ class Partiestroller extends Controller
         ]);
 
         // Update the party
-        $party = \App\Models\Party::findOrFail($id);
+        $party = \App\Models\PartiestModel::findOrFail($id);
         $party->name = $request->name;
         $party->description = $request->description;
     $party->save();
@@ -62,7 +62,7 @@ class Partiestroller extends Controller
     }
     public function destroy_party($id)
     {
-        $party = \App\Models\Party::findOrFail($id);
+        $party = \App\Models\PartiestModel::findOrFail($id);
         $party->delete();
         $party->save();
 
@@ -72,18 +72,18 @@ class Partiestroller extends Controller
     }
     public function list_parties()
     {
-        $parties = \App\Models\Party::all();
+        $parties = \App\Models\PartiestModel::all();
         return response()->json(['parties' => $parties], 200);
     }
     public function search_parties(Request $request)
     {
         $query = $request->input('query');
-        $parties = \App\Models\Party::where('name', 'like', '%' . $query . '%')->get();
+        $parties = \App\Models\PartiestModel::where('name', 'like', '%' . $query . '%')->get();
         return response()->json(['parties' => $parties], 200);
     }
     public function export_parties()
     {
-        $parties = \App\Models\Party::all();
+        $parties = \App\Models\PartiestModel::all();
         $csvData = "ID,Name,Description,Created At,Updated At\n";
 
         foreach ($parties as $party) {
@@ -104,7 +104,7 @@ class Partiestroller extends Controller
             $columns = explode(',', $line);
 
             if (count($columns) >= 3) {
-                \App\Models\Party::create([
+                \App\Models\PartiestModel::create([
                     'name' => $columns[0],
                     'description' => $columns[1],
                 ]);
