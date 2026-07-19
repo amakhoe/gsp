@@ -1,59 +1,85 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+﻿# Projecto BillingFlow
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Este projecto é uma aplicação web em Laravel com uma interface moderna em Tailwind CSS, focada em autenticação, gestão de facturas e páginas de apresentação.
 
-## About Laravel
+## O que inclui
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Página inicial com layout moderno e responsivo
+- Páginas de autenticação para login e registo
+- Dashboard com visão geral para gestão de facturação
+- Rotas para gestão de parties/facturação
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Requisitos do ambiente
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+O ambiente já está preparado com:
 
-## Learning Laravel
+- PHP 8.2
+- Laravel 12
+- Node.js 24
+- npm 11
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Como correr o projecto
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. Entre na pasta do projecto:
+   ```bash
+   cd c:\Users\Amakhoe\Desktop\lv\gsp
+   ```
 
-## Laravel Sponsors
+2. Instale as dependências PHP, se ainda não estiverem disponíveis:
+   ```bash
+   composer install
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+3. Instale as dependências do frontend:
+   ```bash
+   npm install
+   ```
 
-### Premium Partners
+4. Inicie o servidor de desenvolvimento Laravel:
+   ```bash
+   php artisan serve
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+5. Em outro terminal, compile os assets com Vite:
+   ```bash
+   npm run dev
+   ```
 
-## Contributing
+A aplicação ficará disponível em:
+- http://127.0.0.1:8000
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Rotas principais
 
-## Code of Conduct
+- `/` — página inicial
+- `/login` — página de login
+- `/register` — página de registo
+- `/dashboard` — dashboard principal
+- `/parties` — gestão de parties
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Estrutura principal
 
-## Security Vulnerabilities
+- `app/Http/Controllers/` — controladores da aplicação
+- `resources/views/` — templates Blade com HTML e Tailwind
+- `routes/web.php` — definição das rotas
+- `database/` — migrations e seeders
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Comandos úteis
 
-## License
+- Criar uma nova migration:
+  ```bash
+  php artisan make:migration nome_da_migration
+  ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Executar migrations:
+  ```bash
+  php artisan migrate
+  ```
+
+- Executar testes:
+  ```bash
+  php artisan test
+  ```
+
+## Observações
+
+Se quiser continuar o desenvolvimento, o próximo passo ideal é ligar a interface criada ao backend real, substituindo os dados estáticos por dados vindos da base de dados.
