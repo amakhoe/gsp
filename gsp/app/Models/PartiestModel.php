@@ -3,13 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Notifications\Notifiable;
 class PartiestModel extends Model
 {
     //
-    public static $table = 'parties';
-    public static $timestamps = true;
-    public static $primary = 'id';
+    use HasFactory, Notifiable;
+    protected $table = 'parties';
+
 
     protected $fillable = [
         'name',

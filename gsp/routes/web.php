@@ -13,6 +13,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::post('/register', [AuthController::class, 'register'])->name('register');
 Route::get('/register', [AuthController::class, 'index_register'])->name('register');
 
+Route::group(['middleware' => ['admin']], function () {
+
 Route::get('/dashboard', [\App\Http\Controllers\Dashboard::class, 'index_dashboard'])->name('dashboard');
 Route::get('/parties', [\App\Http\Controllers\Partiestroller::class, 'index_parties'])->name('parties');
 Route::get('/parties/create', [\App\Http\Controllers\Partiestroller::class, 'create_party'])->name('create
@@ -25,3 +27,9 @@ Route::delete('/parties/{id}', [\App\Http\Controllers\Partiestroller::class, 'de
 Route::get('/parties/search', [\App\Http\Controllers\Partiestroller::class, 'search_parties'])->name('search_parties');
 Route::get('/parties/export', [\App\Http\Controllers\Partiestroller::class, 'export_parties'])->name('export_parties');
 
+    Route::get('/admin', [\App\Http\Controllers\AdminController::class, 'index_admin'])->name('admin');
+    Route::get('/admin/users', [\App\Http\Controllers\AdminController::class, 'index_users'])->name('admin_users');
+    Route::get('/admin/users/{id}/edit', [\App\Http\Controllers\AdminController::class, 'edit_user'])->name('edit_user');
+    Route::put('/admin/users/{id}', [\App\Http\Controllers\AdminController::class, 'update_user'])->name('update_user');
+    Route::delete('/admin/users/{id}', [\App\Http\Controllers\AdminController::class, 'delete_user'])->name('delete_user');
+});
