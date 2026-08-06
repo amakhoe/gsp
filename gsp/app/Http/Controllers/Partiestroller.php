@@ -4,17 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-
+use App\Models\PartiestModel;
 class Partiestroller extends Controller
 {
     //
-    public function index_parties()
-    {
-        return view('parties.index');
-    }
+
     public function create_party()
     {
-        return view('parties.create');
+        return view('parties.add');
     }
     public function store_party(Request $request)
     {
@@ -31,17 +28,17 @@ class Partiestroller extends Controller
         ]);
 
         // Return a success response
-        return response()->json(['message' => 'Party created successfully', 'party' => $party], 201);
+        return redirect('admin/meds')->with('success', 'Farmaco adicionado com sucesso');
     }
     public function show_party($id)
     {
         $party = \App\Models\PartiestModel::findOrFail($id);
-        return view('parties.show', compact('party'));
+        return view('parties.index', compact('party'));
     }
     public function edit_party($id)
     {
-        $party = \App\Models\PartiestModel::findOrFail($id);
-        return view('parties.edit', compact('party'));
+        $party['getPartyById'] = PartiestModel::getPartyById($id);
+        return view('parties.edit', $party);
     }
     public function update_party(Request $request, $id)
     {
@@ -52,34 +49,30 @@ class Partiestroller extends Controller
         ]);
 
         // Update the party
-        $party = \App\Models\PartiestModel::findOrFail($id);
+        $party = PartiestModel::getPartyById($id);
         $party->name = $request->name;
         $party->description = $request->description;
-    $party->save();
-
-        // Return a success response
-        return response()->json(['message' => 'Party updated successfully', 'party' => $party], 200);
-    }
-    public function destroy_party($id)
-    {
-        $party = \App\Models\PartiestModel::findOrFail($id);
-        $party->delete();
         $party->save();
 
-
         // Return a success response
-        return response()->json(['message' => 'Party deleted successfully'], 200);
+        return redirect('admin/meds')->with('success', 'Farmaco adicionado com sucesso');
     }
-    public function list_parties()
+    public function destroy_party($id)
+  {
+        $deleteRecord = MedStock::find($id);
+        $deleteRecord->isDelete = 1;
+        $deleteRecord->save();
+    }
+    public function index_parties()
     {
-        $parties = \App\Models\PartiestModel::all();
-        return response()->json(['parties' => $parties], 200);
+        $parties['getRecord'] = PartiestModel::all();
+        return view('parties.index', $parties);
     }
     public function search_parties(Request $request)
     {
         $query = $request->input('query');
         $parties = \App\Models\PartiestModel::where('name', 'like', '%' . $query . '%')->get();
-        return response()->json(['parties' => $parties], 200);
+        return redirect('admin/meds')->with('success', 'Farmaco adicionado com sucesso');
     }
     public function export_parties()
     {

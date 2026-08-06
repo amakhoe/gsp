@@ -11,7 +11,25 @@ class PartiestModel extends Model
     use HasFactory, Notifiable;
     protected $table = 'parties';
 
+protected static function boot(){
+        parent::boot();
+        self::creating(function($model) {
+        $getUser = self::orderBy('mds_id', 'desc')->first();
+        if($getUser) {
+            $slateID = intval(substr($getUser->mds_id, 4));
+            $nextID = $slateID + 1;
+        } else {
+            $nextID = 1;
+        }
+        $model->mds_id = 'MDS-' . sprintf("%04s", $nextID);
+        while(self::where('mds_id', $model->mds_id)->exists()){
+            $nextID++;
+            $model->mds_id = 'MDS-' . sprintf("%04s", $nextID);
+        }
 
+        });
+
+    }
     protected $fillable = [
         'name',
         'description',
